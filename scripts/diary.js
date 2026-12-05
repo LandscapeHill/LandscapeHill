@@ -65,8 +65,8 @@ date: "November 2025",
 year: 2025,
 month: 11,
 image: "../images/diary/2025/November1.jpg",
-alt: "Everything looking good just before harvest ",
-description: "Everything looking good just before harvest ."
+alt: "Everything looking good just before harvest",
+description: "Everything looking good just before harvest."
 },
 
 // ============================= 2024 ===============================
@@ -81,7 +81,7 @@ description: "Tallarook Market February 2024."
 },
 
 {
-date: "Unknown 2024",
+date: "February 2024",
 year: 2024,
 month: 2,
 image: "../images/diary/2024/February2.jpg",
@@ -90,7 +90,7 @@ description: "Seymour Market February 2024 (+ excess veggies from the garden)."
 },
 
 {
-date: "Unknown 2024",
+date: "January 2024",
 year: 2024,
 month: 1,
 image: "../images/diary/2024/02.jpg",
@@ -124,7 +124,7 @@ year: 2023,
 month: 12,
 image: "../images/diary/2023/December2.jpg",
 alt: "First Tallarook Market in December 2023 - a learning experience!",
-description: "First Tallarook Market in December 2023 - a learning experience!."
+description: "First Tallarook Market in December 2023 - a learning experience!"
 },
 
 {
@@ -137,21 +137,21 @@ description: "Prepping for our first market."
 },
 
 {
-date: "Unknown 2023",
+date: "Late 2023",
 year: 2023,
-month: 1,
+month: 11,
 image: "../images/diary/2023/01.jpg",
 alt: "Drying the 2023 crop - garlic shed not quite finished!",
-description: "Drying the 2023 crop - garlic shed not quite finished!."
+description: "Drying the 2023 crop - garlic shed not quite finished!"
 },
 
 {
-date: "Unknown 2023",
+date: "Late 2023",
 year: 2023,
-month: 1,
+month: 11,
 image: "../images/diary/2023/02.jpg",
 alt: "First plaits!!",
-description: "First plaits!!."
+description: "First plaits!!"
 },
 
 // ============================= 2022 ===============================
