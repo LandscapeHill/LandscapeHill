@@ -85,8 +85,8 @@ date: "June 2024",
 year: 2024,
 month: 6,
 image: "../images/diary/2024/June.jpg",
-alt: "Planting the 2024 crop",
-description: "Planting the 2024 crop - the beds mulched and ready, with help from the family.",
+alt: "Finished planting and mulching the 2024 crop",
+description: "Finished planting and mulching the 2024 crop with help from the family (minimal assistance from our 4-legged partner Lexie).",
 tags: ["garlic"]
 },
 
