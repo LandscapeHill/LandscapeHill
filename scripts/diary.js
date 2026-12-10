@@ -18,7 +18,8 @@
 //                  ("hill" = Life on the Hill: weather, reveg, building,
 //                  markets, animals, anything not a crop). Drives the filter
 //                  buttons. e.g. tags: ["garlic", "hill"]
-//    seq         — optional; orders entries that share a month (1 = earliest)
+//    seq         — orders entries that share a month, top-down, in narrative
+//                  order (1 = first), in both Newest-first and Oldest-first views
 // ============================================================
 
 
@@ -34,6 +35,7 @@ date: "December 2025",
 year: 2025,
 month: 12,
 image: "../images/diary/2025/December2.jpg",
+seq: 1,
 alt: "Lovely Spanish Roja harvest",
 description: "Lovely Spanish Roja harvest.",
 tags: ["garlic"]
@@ -44,6 +46,7 @@ date: "December 2025",
 year: 2025,
 month: 12,
 image: "../images/diary/2025/December1.jpg",
+seq: 2,
 alt: "White crookneck plaits ready for December 2025 market",
 description: "White crookneck plaits ready for December 2025 market.",
 tags: ["garlic", "hill"]
@@ -99,6 +102,7 @@ date: "February 2024",
 year: 2024,
 month: 2,
 image: "../images/diary/2024/February1.jpg",
+seq: 1,
 alt: "Tallarook Market February 2024",
 description: "Tallarook Market February 2024.",
 tags: ["garlic", "hill"]
@@ -109,6 +113,7 @@ date: "February 2024",
 year: 2024,
 month: 2,
 image: "../images/diary/2024/February2.jpg",
+seq: 2,
 alt: "Seymour Market February 2024 (+ excess veggies from the garden)",
 description: "Seymour Market February 2024 (+ excess veggies from the garden).",
 tags: ["garlic", "hill"]
@@ -119,6 +124,7 @@ date: "January 2024",
 year: 2024,
 month: 1,
 image: "../images/diary/2024/02.jpg",
+seq: 2,
 alt: "A river instead of the track! Lexie is loving it",
 description: "A river instead of the track! Lexie is loving it.",
 tags: ["hill"]
@@ -129,6 +135,7 @@ date: "January 2024",
 year: 2024,
 month: 1,
 image: "../images/diary/2024/January.jpg",
+seq: 1,
 alt: "Double rainbow after 300mm rain in a day at start of January",
 description: "Double rainbow after 300mm rain in a day at start of January.",
 tags: ["hill"]
@@ -151,6 +158,7 @@ date: "December 2023",
 year: 2023,
 month: 12,
 image: "../images/diary/2023/December3.jpg",
+seq: 1,
 alt: "Panic harvest of silverskins before forecast torrential rain at end of December 2023",
 description: "Panic harvest of silverskins before forecast torrential rain at end of December 2023.",
 tags: ["garlic"]
@@ -161,6 +169,7 @@ date: "December 2023",
 year: 2023,
 month: 12,
 image: "../images/diary/2023/December2.jpg",
+seq: 3,
 alt: "First Tallarook Market in December 2023 - a learning experience!",
 description: "First Tallarook Market in December 2023 - a learning experience!",
 tags: ["garlic", "hill"]
@@ -171,6 +180,7 @@ date: "December 2023",
 year: 2023,
 month: 12,
 image: "../images/diary/2023/December1.jpg",
+seq: 2,
 alt: "Prepping for our first market",
 description: "Prepping for our first market.",
 tags: ["garlic", "hill"]
@@ -181,6 +191,7 @@ date: "Late 2023",
 year: 2023,
 month: 11,
 image: "../images/diary/2023/01.jpg",
+seq: 1,
 alt: "Drying the 2023 crop - garlic shed not quite finished!",
 description: "Drying the 2023 crop - garlic shed not quite finished!",
 tags: ["garlic", "hill"]
@@ -191,6 +202,7 @@ date: "Late 2023",
 year: 2023,
 month: 11,
 image: "../images/diary/2023/02.jpg",
+seq: 2,
 alt: "First plaits!!",
 description: "First plaits!!",
 tags: ["garlic"]
@@ -371,9 +383,10 @@ function buildPage(){
     link.innerText = year;
     yearNav.appendChild(link);
 
-    /* by month, then by seq for entries in the same month */
+    /* months follow the chosen direction; entries within a month always
+       read top-down in narrative order (seq, 1 = first) */
     grouped[year].sort((a,b)=>
-      ((a.month-b.month) || ((a.seq||0)-(b.seq||0))) * dir
+      ((a.month-b.month) * dir) || ((a.seq||0)-(b.seq||0))
     ).forEach(entry => {
 
       const item = document.createElement("div");
