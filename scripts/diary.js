@@ -245,7 +245,7 @@ tags: ["lemons"]
 date: "October 2021",
 year: 2021,
 month: 10,
-image: "../images/diary/2021/October3.jpg",
+image: "../images/diary/2021/October3_layout.jpg",
 seq: 3,
 alt: "Ready to lay out the orchard and windbreak",
 description: "Ready to lay out the orchard and windbreak.",
