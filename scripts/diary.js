@@ -18,6 +18,7 @@
 //                  ("hill" = Life on the Hill: weather, reveg, building,
 //                  markets, animals, anything not a crop). Drives the filter
 //                  buttons. e.g. tags: ["garlic", "hill"]
+//    seq         — optional; orders entries that share a month (1 = earliest)
 // ============================================================
 
 
@@ -133,6 +134,16 @@ tags: ["hill"]
 // ============================= 2023 ===============================
 
 {
+date: "August 2023",
+year: 2023,
+month: 8,
+image: "../images/diary/2023/August.png",
+alt: "Lemon orchard enclosure plan",
+description: "The orchard enclosure plan - about 66 metres of fence on the west and south sides, 116 metres on the east, and four gates.",
+tags: ["lemons"]
+},
+
+{
 date: "December 2023",
 year: 2023,
 month: 12,
@@ -183,7 +194,64 @@ tags: ["garlic"]
 },
 
 // ============================= 2022 ===============================
+
+{
+date: "November 2022",
+year: 2022,
+month: 11,
+image: "../images/diary/2022/November2.jpg",
+seq: 2,
+alt: "The orchard fence",
+description: "The fence to keep out the critters.",
+tags: ["lemons"]
+},
+
+{
+date: "November 2022",
+year: 2022,
+month: 11,
+image: "../images/diary/2022/November1.jpg",
+seq: 1,
+alt: "First planting of the lemon orchard",
+description: "First planting - three lemon scions (Meyer, Fino and Lemonaria 8A) on four rootstocks (Swingle Citrumelo, Sweet Orange, Flying Dragon and Cleopatra Mandarin), plus Eureka on Sweet Orange and Cleopatra Mandarin.",
+tags: ["lemons"]
+},
+
 // ============================= 2021 ===============================
+
+{
+date: "October 2021",
+year: 2021,
+month: 10,
+image: "../images/diary/2021/October1.jpg",
+seq: 1,
+alt: "Prospective lemon grove site",
+description: "Prospective lemon grove site - some clean-up required.",
+tags: ["lemons"]
+},
+
+{
+date: "October 2021",
+year: 2021,
+month: 10,
+image: "../images/diary/2021/October2.jpg",
+seq: 2,
+alt: "Clean-up in progress",
+description: "Clean-up in progress, with Lexie helping to 'collect' sticks.",
+tags: ["lemons"]
+},
+
+{
+date: "October 2021",
+year: 2021,
+month: 10,
+image: "../images/diary/2021/October3.jpg",
+seq: 3,
+alt: "Site cleared and ready to design",
+description: "Ready to design the site.",
+tags: ["lemons"]
+},
+
 // ============================= 2020 ===============================
 
 // ============================= 2019 ===============================
@@ -229,6 +297,7 @@ const tagLabel = {};
 categories.forEach(c => tagLabel[c.tag] = c.label);
 
 let activeTag = "all";
+let newestFirst = true;
 
 
 /* FILTER BUTTONS */
@@ -246,6 +315,17 @@ categories.forEach(c => {
   });
   filterBar.appendChild(btn);
 });
+
+const orderBtn = document.createElement("button");
+orderBtn.className = "filter-btn order-btn";
+orderBtn.innerText = "Oldest first";
+orderBtn.title = "Switch the order of the entries";
+orderBtn.addEventListener("click", () => {
+  newestFirst = !newestFirst;
+  orderBtn.innerText = newestFirst ? "Oldest first" : "Newest first";
+  buildPage();
+});
+filterBar.appendChild(orderBtn);
 
 
 /* BUILD PAGE (re-run whenever the filter changes) */
@@ -274,7 +354,8 @@ function buildPage(){
     return;
   }
 
-  Object.keys(grouped).sort((a,b)=>b-a).forEach(year => {
+  const dir = newestFirst ? -1 : 1;
+  Object.keys(grouped).sort((a,b)=>(a-b)*dir).forEach(year => {
 
     const yearHeader = document.createElement("div");
     yearHeader.className = "year-header";
@@ -287,8 +368,10 @@ function buildPage(){
     link.innerText = year;
     yearNav.appendChild(link);
 
-    /* newest first within the year */
-    grouped[year].sort((a,b)=>b.month-a.month).forEach(entry => {
+    /* by month, then by seq for entries in the same month */
+    grouped[year].sort((a,b)=>
+      ((a.month-b.month) || ((a.seq||0)-(b.seq||0))) * dir
+    ).forEach(entry => {
 
       const item = document.createElement("div");
       item.className = "timeline-item";

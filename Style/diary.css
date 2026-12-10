@@ -27,6 +27,11 @@ background:#5B6D61;
 color:white;
 }
 
+.order-btn{
+margin-left:auto;
+border-style:dashed;
+}
+
 .no-entries{
 color:#555;
 font-style:italic;
