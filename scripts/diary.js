@@ -139,7 +139,7 @@ year: 2023,
 month: 8,
 image: "../images/diary/2023/August.png",
 alt: "Lemon orchard enclosure plan",
-description: "The orchard enclosure plan - about 66 metres of fence on the west and south sides, 116 metres on the east, and four gates.",
+description: "Time for a real fence! The orchard enclosure plan - about 66 metres of fence on the west and south sides, 116 metres on the east, and four gates.",
 tags: ["lemons"]
 },
 
@@ -201,8 +201,8 @@ year: 2022,
 month: 11,
 image: "../images/diary/2022/November2.jpg",
 seq: 2,
-alt: "The orchard fence",
-description: "The fence to keep out the critters.",
+alt: "A temporary fence around the young orchard",
+description: "A temporary fence to keep out the critters.",
 tags: ["lemons"]
 },
 
@@ -213,7 +213,7 @@ month: 11,
 image: "../images/diary/2022/November1.jpg",
 seq: 1,
 alt: "First planting of the lemon orchard",
-description: "First planting - three lemon scions (Meyer, Fino and Lemonaria 8A) on four rootstocks (Swingle Citrumelo, Sweet Orange, Flying Dragon and Cleopatra Mandarin), plus Eureka on Sweet Orange and Cleopatra Mandarin.",
+description: "First planting, to identify the varieties suited to the area - three lemon scions (Meyer, Fino and Lemonaria 8A) on four rootstocks (Swingle Citrumelo, Sweet Orange, Flying Dragon and Cleopatra Mandarin), plus Eureka on Sweet Orange and Cleopatra Mandarin. Once a scientist, always a scientist.",
 tags: ["lemons"]
 },
 
@@ -247,8 +247,8 @@ year: 2021,
 month: 10,
 image: "../images/diary/2021/October3.jpg",
 seq: 3,
-alt: "Site cleared and ready to design",
-description: "Ready to design the site.",
+alt: "Ready to lay out the orchard and windbreak",
+description: "Ready to lay out the orchard and windbreak.",
 tags: ["lemons"]
 },
 
