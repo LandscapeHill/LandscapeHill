@@ -106,7 +106,9 @@ li a.active {
 
 .datesUpcominmg > div {
     flex: 1 1 200px;
-    height: 100%;
+    min-height: 90px;
+    padding: 0 10px 10px;
+    box-sizing: border-box;
     border: 2px solid black;
 }
 
@@ -115,7 +117,8 @@ li a.active {
 /* ASK US A QUESTION */
 
 #questionsHeading {
-    margin-top: 30px;
+    clear: both;
+    margin-top: 40px;
 }
 
 #questions {
