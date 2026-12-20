@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <title>Landscape Hill Garlic</title>
-        <meta name="description" content="Landscape Hill is a small family garlic farm in the Tallarook Ranges, Victoria, growing long-keeping Australian garlic varieties sold at Tallarook, Lancefield and Flemington farmers markets.">
+        <meta name="description" content="Landscape Hill is a small family garlic farm in the Tallarook Ranges, Victoria, growing long-keeping Australian garlic varieties and grafted lemon trees, sold at Tallarook, Lancefield and Flemington farmers markets.">
         <link rel="icon" href="images/favicon.png">
 
         <link rel="stylesheet" href="Style/main.css">
@@ -53,6 +53,37 @@
 
             </div>
 
+
+            <div id="treesSection">
+                <div id="treesHeading">
+                    <h1>Lemon trees for sale</h1>
+                </div>
+
+                <div id="trees" class="greenBox">
+                    <p>When we planted the lemon orchard in 2022 we grafted several lemon varieties onto a range of rootstocks, to find out which combinations suit the granite country of the Tallarook Ranges. Four years on we have more young trees than the orchard needs, and the surplus is for sale.</p>
+
+                    <p>Every tree is a named scion on a named rootstock, so you can choose the combination that suits your soil and space - a dwarf for a pot or courtyard, or a vigorous tree for an orchard row. Trees are in <span id="treeSize"></span>. Price: <span id="treePrice"></span>.</p>
+
+                    <div id="treeMatrix"></div>
+
+                    <div class="treeNotes">
+                        <div>
+                            <h3>The lemons</h3>
+                            <ul id="treeScionNotes"></ul>
+                        </div>
+                        <div>
+                            <h3>The rootstocks</h3>
+                            <ul id="treeRootstockNotes"></ul>
+                        </div>
+                    </div>
+
+                    <div class="howToBuy">
+                        <h3>How to buy</h3>
+                        <p>Trees are collected from us at a market. Use the form at the bottom of this page: choose <em>Lemon trees</em>, tell us the combination you would like and which market suits you - Tallarook, Lancefield or Flemington - and we will confirm and bring it along.</p>
+                    </div>
+                </div>
+            </div>
+
             <div id="upcomingHeading">
                 <h1>Upcoming Markets:</h1>
             </div>
@@ -87,10 +118,26 @@
 
                 <form id="questionForm" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="09094a17-ced7-4786-826a-13692c14de2d">
-                    <input type="hidden" name="subject" value="Question from landscapehill.com">
+                    <input type="hidden" name="subject" id="qSubject" value="Question from landscapehill.com">
                     <input type="hidden" name="from_name" value="Landscape Hill website">
                     <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
 
+                    <div class="formRow">
+                        <label for="qTopic">What is this about?</label>
+                        <select id="qTopic" name="topic">
+                            <option value="A question">A question</option>
+                            <option value="Lemon trees">Lemon trees</option>
+                        </select>
+                    </div>
+                    <div class="formRow" id="qMarketRow" style="display:none">
+                        <label for="qMarket">Which market suits you for collection?</label>
+                        <select id="qMarket" name="market">
+                            <option value="">No preference</option>
+                            <option>Tallarook Farmers Market</option>
+                            <option>Lancefield &amp; District Farmers Market</option>
+                            <option>Flemington Farmers Market</option>
+                        </select>
+                    </div>
                     <div class="formRow">
                         <label for="qName">Your name</label>
                         <input type="text" id="qName" name="name" required autocomplete="name">
@@ -116,6 +163,7 @@
 
 
         <script src="https://web3forms.com/client/script/hcaptcha.min.js" async defer></script>
+        <script src="scripts/trees.js"></script>
         <script src="scripts/questions.js"></script>
     </body>
 </html>

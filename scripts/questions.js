@@ -5,6 +5,23 @@ const qForm = document.getElementById("questionForm");
 const qResult = document.getElementById("qResult");
 const qSend = document.getElementById("qSend");
 
+/* topic drop-down: show the market choice and set the email subject */
+const qTopic = document.getElementById("qTopic");
+const qMarketRow = document.getElementById("qMarketRow");
+const qMarket = document.getElementById("qMarket");
+const qSubject = document.getElementById("qSubject");
+
+function updateTopic(){
+  const trees = qTopic.value === "Lemon trees";
+  qMarketRow.style.display = trees ? "" : "none";
+  qSubject.value = trees
+    ? "Lemon tree enquiry" + (qMarket.value ? " - " + qMarket.value : "") + " (landscapehill.com)"
+    : "Question from landscapehill.com";
+}
+qTopic.addEventListener("change", updateTopic);
+qMarket.addEventListener("change", updateTopic);
+updateTopic();
+
 qForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   qResult.className = "";
@@ -22,6 +39,7 @@ qForm.addEventListener("submit", async (e) => {
       qResult.className = "ok";
       qResult.innerText = "Thanks - your question has been sent. We'll reply by email.";
       qForm.reset();
+      updateTopic();
       if (window.hcaptcha) { hcaptcha.reset(); }
     } else {
       qResult.className = "err";
