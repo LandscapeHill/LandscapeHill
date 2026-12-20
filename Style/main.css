@@ -168,55 +168,16 @@ li a.active {
 #qResult.err { color: #a33; }
 
 
-/* LEMON TREES FOR SALE */
+/* LEMON TREES TEASER (home page) */
 
-#treesHeading { margin-top: 30px; }
-
-#trees {
-    padding: 15px 20px;
+#treesTeaser {
+    margin-top: 25px;
+    padding: 10px 20px;
     max-width: 900px;
 }
-
-.treeTable {
-    border-collapse: collapse;
-    margin: 15px 0;
-    width: 100%;
-    font-size: 15px;
-}
-
-.treeTable th, .treeTable td {
-    border: 1px solid #5B6D61;
-    padding: 6px 10px;
-    text-align: center;
-}
-
-.treeTable thead th { background: #5B6D61; color: white; font-weight: normal; }
-.treeTable tbody th { text-align: left; background: #e4e7e5; }
-
-.stock-yes { background: #e1ead8; }
-.stock-few { background: #f3eccb; }
-.stock-no  { background: #e8d9d9; color: #777; }
-.stock-na  { color: #999; }
-
-.treeNotes {
-    display: flex;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-
-.treeNotes > div { flex: 1 1 300px; }
-.treeNotes h3 { margin-bottom: 6px; }
-.treeNotes ul { margin-top: 0; padding-left: 20px; }
-.treeNotes li { margin-bottom: 6px; }
-
-.howToBuy {
-    margin-top: 10px;
-    padding: 10px 15px;
-    background: #e4e7e5;
-    border-left: 4px solid #5B6D61;
-}
-.howToBuy h3 { margin: 0 0 6px; }
-.howToBuy p { margin: 0; }
+#treesTeaser h3 { margin: 4px 0 6px; }
+#treesTeaser p { margin: 0 0 6px; }
+#treesTeaser a { color: #3f4d44; font-weight: bold; }
 
 #questions select {
     font: inherit;

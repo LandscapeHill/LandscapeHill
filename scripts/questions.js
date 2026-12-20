@@ -20,6 +20,9 @@ function updateTopic(){
 }
 qTopic.addEventListener("change", updateTopic);
 qMarket.addEventListener("change", updateTopic);
+if (new URLSearchParams(location.search).get("topic") === "trees") {
+  qTopic.value = "Lemon trees";
+}
 updateTopic();
 
 qForm.addEventListener("submit", async (e) => {
