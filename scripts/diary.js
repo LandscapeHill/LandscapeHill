@@ -18,8 +18,8 @@
 //                  ("hill" = Life on the Hill: weather, reveg, building,
 //                  markets, animals, anything not a crop). Drives the filter
 //                  buttons. e.g. tags: ["garlic", "hill"]
-//    seq         — orders entries that share a month, top-down, in narrative
-//                  order (1 = first), in both Newest-first and Oldest-first views
+//    seq         — orders entries that share a month chronologically
+//                  (1 = earliest); the order flips with the Oldest/Newest switch
 // ============================================================
 
 
@@ -383,10 +383,10 @@ function buildPage(){
     link.innerText = year;
     yearNav.appendChild(link);
 
-    /* months follow the chosen direction; entries within a month always
-       read top-down in narrative order (seq, 1 = first) */
+    /* by month, then by seq within a month (1 = earliest); both follow
+       the chosen direction, so Newest-first is the exact mirror of Oldest-first */
     grouped[year].sort((a,b)=>
-      ((a.month-b.month) * dir) || ((a.seq||0)-(b.seq||0))
+      ((a.month-b.month) || ((a.seq||0)-(b.seq||0))) * dir
     ).forEach(entry => {
 
       const item = document.createElement("div");
