@@ -548,6 +548,41 @@ window.addEventListener("mousemove", ev => {
 });
 window.addEventListener("mouseup", () => { if (dragging){ dragging = false; modalImg.style.cursor = "grab"; } });
 
+/* touch: pinch to zoom, one-finger drag to pan when zoomed, swipe to change photo */
+let pinchStart = 0, pinchZoom = 1, touchX = 0, touchY = 0, touchScrollX = 0, touchScrollY = 0, swipeX = null;
+
+function touchDist(t){ const dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.hypot(dx, dy); }
+
+modalStage.addEventListener("touchstart", ev => {
+  if (ev.touches.length === 2){
+    pinchStart = touchDist(ev.touches); pinchZoom = zoom; swipeX = null;
+  } else if (ev.touches.length === 1){
+    touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY;
+    touchScrollX = modalStage.scrollLeft; touchScrollY = modalStage.scrollTop;
+    swipeX = zoom === 1 ? touchX : null;
+  }
+}, { passive: true });
+
+modalStage.addEventListener("touchmove", ev => {
+  if (ev.touches.length === 2 && pinchStart){
+    ev.preventDefault();
+    setZoom(pinchZoom * touchDist(ev.touches) / pinchStart);
+  } else if (ev.touches.length === 1 && zoom > 1){
+    ev.preventDefault();
+    modalStage.scrollLeft = touchScrollX - (ev.touches[0].clientX - touchX);
+    modalStage.scrollTop  = touchScrollY - (ev.touches[0].clientY - touchY);
+  }
+}, { passive: false });
+
+modalStage.addEventListener("touchend", ev => {
+  if (ev.touches.length === 0 && swipeX !== null && zoom === 1){
+    const dx = ev.changedTouches[0].clientX - swipeX;
+    if (Math.abs(dx) > 60){ stopSlideshow(); step(dx < 0 ? 1 : -1); }
+  }
+  if (ev.touches.length < 2) pinchStart = 0;
+  if (ev.touches.length === 0) swipeX = null;
+}, { passive: true });
+
 /* slideshow */
 function startSlideshow(){
   if (shownEntries.length < 2) return;

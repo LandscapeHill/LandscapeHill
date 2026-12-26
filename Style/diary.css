@@ -196,6 +196,7 @@ cursor:pointer;
 #closeModal{ font-size:20px; line-height:1; padding:2px 11px; }
 
 #modalStage{
+touch-action:none;
 flex:1;
 width:100%;
 overflow:auto;
