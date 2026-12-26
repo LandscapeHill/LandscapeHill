@@ -48,3 +48,13 @@
 .howToBuy p { margin: 0; }
 
 
+
+
+@media (max-width: 800px) {
+    #treeMatrixWrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .treeTable { min-width: 560px; font-size: 14px; }
+    .treeNotes { flex-direction: column; gap: 10px; }
+}
+
+.swipeHint { display:none; font-size:0.85em; color:#666; margin:4px 0 0; }
+@media (max-width: 800px) { .swipeHint { display:block; } }

@@ -82,3 +82,8 @@ h1 {
   cursor: pointer;
 }
 
+
+
+@media (max-width: 800px) {
+    .recipe-grid { grid-template-columns: 1fr; }
+}

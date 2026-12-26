@@ -51,7 +51,7 @@ const scions = [
     html += '</tr>';
   });
   html += '</tbody></table>';
-  document.getElementById("treeMatrix").innerHTML = html;
+  document.getElementById("treeMatrix").innerHTML = '<div id="treeMatrixWrap">' + html + "</div><p class=\"swipeHint\">Swipe the table sideways to see all rootstocks.</p>";
 
   document.getElementById("treeScionNotes").innerHTML =
     scions.map(s => `<li><strong>${s.name}</strong> - ${s.note}</li>`).join("");

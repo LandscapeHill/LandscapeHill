@@ -42,3 +42,19 @@
     list-style-type: disc;
 }
 
+
+
+@media (max-width: 800px) {
+    #mainContent { grid-template-columns: 1fr; gap: 12px; }
+    .garlicBlock { flex-direction: column; width: 100%; }
+    .garlicPhoto, .garlicContent { width: 100%; padding-left: 0; }
+    .garlicContent { padding: 12px; box-sizing: border-box; }
+    .garlicPhoto img { border-radius: 10px 10px 0 0; }
+}
+
+/* Optional stock badges (scripts/stock.js) */
+.stockBadge { display:inline-block; margin-left:10px; padding:2px 9px; border-radius:12px;
+  font-size:0.55em; font-weight:600; letter-spacing:0.03em; vertical-align:middle; text-transform:uppercase; }
+.stockBadge.available { background:#dff3e0; color:#1f6b2a; }
+.stockBadge.low { background:#fff1cc; color:#8a5a00; }
+.stockBadge.sold-out { background:#f6d9d9; color:#8b1a1a; }
