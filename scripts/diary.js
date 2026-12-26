@@ -45,8 +45,8 @@ year: 2026,
 month: 11,
 seq: 1,
 image: "../images/diary/2026/November1.jpg",
-alt: "Start of the 2026 harvest - first rows pulled and drying under the netting",
-description: "Start of the 2026 harvest - first rows pulled and drying under the netting.",
+alt: "Start of the 2026 harvest - early turban varieties pulled and ready for drying",
+description: "Start of the 2026 harvest - early turban varieties (White Crookneck and Early Purple) pulled and ready for drying.",
 tags: ["garlic"]
 },
 
