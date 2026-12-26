@@ -517,48 +517,90 @@ function step(delta){
   showCurrent();
 }
 
-/* zoom: buttons, +/- keys, mouse wheel, or click the photo; drag to pan when zoomed */
-function setZoom(z){
-  zoom = Math.min(4, Math.max(1, z));
-  modalImg.style.transform = "scale(" + zoom + ")";
+/* zoom and pan — the image is moved with translate/scale, so any part of a
+   zoomed photo can be reached; a drag never counts as a click */
+let panX = 0, panY = 0;
+
+function applyTransform(){
+  modalImg.style.transform = "translate(" + panX + "px, " + panY + "px) scale(" + zoom + ")";
   modalImg.style.cursor = zoom > 1 ? "grab" : "zoom-in";
-  if (zoom === 1) modalStage.scrollTo(0, 0);
+}
+
+function clampPan(){
+  /* keep the photo covering the stage: no dragging it off into empty space */
+  const r = modalImg.getBoundingClientRect();           // current (scaled) size
+  const w = r.width / zoom, h = r.height / zoom;        // unscaled size
+  const sw = modalStage.clientWidth, sh = modalStage.clientHeight;
+  const maxX = Math.max(0, (w * zoom - sw) / 2 + 0), maxY = Math.max(0, (h * zoom - sh) / 2 + 0);
+  panX = Math.min(maxX, Math.max(-maxX, panX));
+  panY = Math.min(maxY, Math.max(-maxY, panY));
+}
+
+function setZoom(z, cx, cy){
+  const old = zoom;
+  zoom = Math.min(4, Math.max(1, z));
+  if (zoom === 1){ panX = 0; panY = 0; }
+  else if (cx !== undefined){
+    /* zoom about the pointer: keep the point under the cursor fixed */
+    const r = modalStage.getBoundingClientRect();
+    const px = cx - (r.left + r.width / 2), py = cy - (r.top + r.height / 2);
+    panX = px - (px - panX) * (zoom / old);
+    panY = py - (py - panY) * (zoom / old);
+  }
+  applyTransform();
+  clampPan(); applyTransform();
 }
 
 document.getElementById("modalZoomIn").onclick  = ev => { ev.stopPropagation(); setZoom(zoom + 0.5); };
 document.getElementById("modalZoomOut").onclick = ev => { ev.stopPropagation(); setZoom(zoom - 0.5); };
-modalImg.addEventListener("click", ev => { ev.stopPropagation(); setZoom(zoom > 1 ? 1 : 2); });
+
 modalStage.addEventListener("wheel", ev => {
   if (modal.style.display !== "flex") return;
   ev.preventDefault();
-  setZoom(zoom + (ev.deltaY < 0 ? 0.25 : -0.25));
+  setZoom(zoom + (ev.deltaY < 0 ? 0.25 : -0.25), ev.clientX, ev.clientY);
 }, { passive: false });
 
-let dragging = false, dragX = 0, dragY = 0, scrollX0 = 0, scrollY0 = 0;
-modalStage.addEventListener("mousedown", ev => {
-  if (zoom === 1) return;
-  dragging = true; dragX = ev.clientX; dragY = ev.clientY;
-  scrollX0 = modalStage.scrollLeft; scrollY0 = modalStage.scrollTop;
-  modalImg.style.cursor = "grabbing"; ev.preventDefault();
+/* mouse: drag to pan when zoomed; a plain click (no movement) toggles 1x / 2x */
+let dragging = false, moved = false, dragX = 0, dragY = 0, panX0 = 0, panY0 = 0;
+
+modalImg.addEventListener("mousedown", ev => {
+  if (ev.button !== 0) return;
+  dragging = true; moved = false;
+  dragX = ev.clientX; dragY = ev.clientY; panX0 = panX; panY0 = panY;
+  if (zoom > 1) modalImg.style.cursor = "grabbing";
+  ev.preventDefault();
 });
 window.addEventListener("mousemove", ev => {
-  if (!dragging) return;
-  modalStage.scrollLeft = scrollX0 - (ev.clientX - dragX);
-  modalStage.scrollTop  = scrollY0 - (ev.clientY - dragY);
+  if (!dragging || zoom === 1) return;
+  const dx = ev.clientX - dragX, dy = ev.clientY - dragY;
+  if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+  panX = panX0 + dx; panY = panY0 + dy;
+  clampPan(); applyTransform();
 });
-window.addEventListener("mouseup", () => { if (dragging){ dragging = false; modalImg.style.cursor = "grab"; } });
+window.addEventListener("mouseup", () => {
+  if (!dragging) return;
+  dragging = false;
+  modalImg.style.cursor = zoom > 1 ? "grab" : "zoom-in";
+});
+modalImg.addEventListener("click", ev => {
+  ev.stopPropagation();
+  if (moved){ moved = false; return; }          // end of a drag, not a click
+  setZoom(zoom > 1 ? 1 : 2, ev.clientX, ev.clientY);
+});
+modalImg.addEventListener("dragstart", ev => ev.preventDefault());
 
 /* touch: pinch to zoom, one-finger drag to pan when zoomed, swipe to change photo */
-let pinchStart = 0, pinchZoom = 1, touchX = 0, touchY = 0, touchScrollX = 0, touchScrollY = 0, swipeX = null;
+let pinchStart = 0, pinchZoom = 1, touchX = 0, touchY = 0, swipeX = null, touchMoved = false;
 
-function touchDist(t){ const dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY; return Math.hypot(dx, dy); }
+function touchDist(t){ return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+function touchMid(t){ return [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2]; }
 
 modalStage.addEventListener("touchstart", ev => {
   if (ev.touches.length === 2){
     pinchStart = touchDist(ev.touches); pinchZoom = zoom; swipeX = null;
   } else if (ev.touches.length === 1){
     touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY;
-    touchScrollX = modalStage.scrollLeft; touchScrollY = modalStage.scrollTop;
+    panX0 = panX; panY0 = panY; touchMoved = false;
     swipeX = zoom === 1 ? touchX : null;
   }
 }, { passive: true });
@@ -566,11 +608,14 @@ modalStage.addEventListener("touchstart", ev => {
 modalStage.addEventListener("touchmove", ev => {
   if (ev.touches.length === 2 && pinchStart){
     ev.preventDefault();
-    setZoom(pinchZoom * touchDist(ev.touches) / pinchStart);
+    const m = touchMid(ev.touches);
+    setZoom(pinchZoom * touchDist(ev.touches) / pinchStart, m[0], m[1]);
   } else if (ev.touches.length === 1 && zoom > 1){
     ev.preventDefault();
-    modalStage.scrollLeft = touchScrollX - (ev.touches[0].clientX - touchX);
-    modalStage.scrollTop  = touchScrollY - (ev.touches[0].clientY - touchY);
+    touchMoved = true;
+    panX = panX0 + (ev.touches[0].clientX - touchX);
+    panY = panY0 + (ev.touches[0].clientY - touchY);
+    clampPan(); applyTransform();
   }
 }, { passive: false });
 
@@ -580,7 +625,7 @@ modalStage.addEventListener("touchend", ev => {
     if (Math.abs(dx) > 60){ stopSlideshow(); step(dx < 0 ? 1 : -1); }
   }
   if (ev.touches.length < 2) pinchStart = 0;
-  if (ev.touches.length === 0) swipeX = null;
+  if (ev.touches.length === 0){ swipeX = null; if (touchMoved) moved = true; }
 }, { passive: true });
 
 /* slideshow */
