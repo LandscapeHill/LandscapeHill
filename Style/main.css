@@ -92,6 +92,10 @@ li a.active {
     margin-top: 25px;
 }
 
+.marketWhen { margin: 0 0 6px; font-style: italic; color: #444; }
+.marketDates { margin: 0; padding-left: 18px; }
+.marketDates li { margin-bottom: 3px; }
+
 .greenBox {
     border: 2px solid green;
 }
