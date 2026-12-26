@@ -28,6 +28,28 @@ const diaryEntries = [
 // ============================= 2026 ===============================
 
 
+{
+date: "November 2026",
+year: 2026,
+month: 11,
+seq: 2,
+image: "../images/diary/2026/November2.jpg",
+alt: "The shed filling up - 2026 crop curing on the racks",
+description: "The shed filling up - 2026 crop curing on the racks.",
+tags: ["garlic"]
+},
+
+{
+date: "November 2026",
+year: 2026,
+month: 11,
+seq: 1,
+image: "../images/diary/2026/November1.jpg",
+alt: "Start of the 2026 harvest - first rows pulled and drying under the netting",
+description: "Start of the 2026 harvest - first rows pulled and drying under the netting.",
+tags: ["garlic"]
+},
+
 // ============================= 2025 ===============================
 
 {
