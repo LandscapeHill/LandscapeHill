@@ -227,7 +227,7 @@ image: "../images/diary/2023/December1.jpg",
 seq: 4,
 alt: "Prepping for our first market",
 description: "Prepping for our first market.",
-tags: ["garlic", "hill"]
+tags: ["garlic"]
 },
 
 {
@@ -238,7 +238,7 @@ image: "../images/diary/2023/01.jpg",
 seq: 2,
 alt: "Drying the 2023 crop - garlic shed not quite finished!",
 description: "Drying the 2023 crop - garlic shed not quite finished!",
-tags: ["garlic", "hill"]
+tags: ["garlic"]
 },
 
 {
