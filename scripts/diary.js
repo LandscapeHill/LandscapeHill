@@ -357,6 +357,7 @@ categories.forEach(c => tagLabel[c.tag] = c.label);
 
 let activeTag = "all";
 let newestFirst = true;
+let shownEntries = [];   // entries with photos, in displayed order (set by buildPage; used by the viewer)
 
 
 /* FILTER BUTTONS */
@@ -400,6 +401,7 @@ function buildPage(){
 
   const shown = diaryEntries.filter(e =>
     activeTag === "all" || entryTags(e).includes(activeTag));
+  shownEntries = [];
 
   /* group by year */
   const grouped = {};
@@ -436,8 +438,10 @@ function buildPage(){
       const item = document.createElement("div");
       item.className = "timeline-item";
 
+      const idx = shownEntries.length;
+      if (entry.image) shownEntries.push(entry);
       const img = entry.image
-        ? `<img src="${entry.image}" alt="${entry.alt}" class="timeline-image" loading="lazy">`
+        ? `<img src="${entry.image}" alt="${entry.alt}" class="timeline-image" data-index="${idx}" loading="lazy" title="Click to view larger">`
         : `<div class="timeline-image">No Image</div>`;
 
       const labels = entryTags(entry)
@@ -471,27 +475,114 @@ buildPage();
 
 
 
-/* IMAGE MODAL */
+/* IMAGE MODAL — click a photo to open; zoom, step through the sequence, or play a slideshow */
 
 const modal = document.getElementById("imageModal");
 const modalImg = document.getElementById("modalImage");
-const closeModal = document.getElementById("closeModal");
+const modalStage = document.getElementById("modalStage");
+const modalCaption = document.getElementById("modalCaption");
+const modalCounter = document.getElementById("modalCounter");
+const playBtn = document.getElementById("modalPlay");
 
+let current = 0;
+let zoom = 1;
+let slideTimer = null;
+const SLIDE_MS = 4000;
 
-document.addEventListener("click", e => {
-
-if(e.target.classList.contains("timeline-image")){
-
-modal.style.display="flex";
-modalImg.src = e.target.src;
-
+function openModal(index){
+  current = index;
+  showCurrent();
+  modal.style.display = "flex";
+  document.body.style.overflow = "hidden";
 }
 
+function showCurrent(){
+  const e = shownEntries[current];
+  modalImg.src = e.image;
+  modalImg.alt = e.alt || "";
+  modalCaption.innerText = e.date + " — " + e.description;
+  modalCounter.innerText = (current + 1) + " / " + shownEntries.length;
+  setZoom(1);
+}
+
+function closeViewer(){
+  stopSlideshow();
+  modal.style.display = "none";
+  document.body.style.overflow = "";
+}
+
+function step(delta){
+  const n = shownEntries.length;
+  current = (current + delta + n) % n;
+  showCurrent();
+}
+
+/* zoom: buttons, +/- keys, mouse wheel, or click the photo; drag to pan when zoomed */
+function setZoom(z){
+  zoom = Math.min(4, Math.max(1, z));
+  modalImg.style.transform = "scale(" + zoom + ")";
+  modalImg.style.cursor = zoom > 1 ? "grab" : "zoom-in";
+  if (zoom === 1) modalStage.scrollTo(0, 0);
+}
+
+document.getElementById("modalZoomIn").onclick  = ev => { ev.stopPropagation(); setZoom(zoom + 0.5); };
+document.getElementById("modalZoomOut").onclick = ev => { ev.stopPropagation(); setZoom(zoom - 0.5); };
+modalImg.addEventListener("click", ev => { ev.stopPropagation(); setZoom(zoom > 1 ? 1 : 2); });
+modalStage.addEventListener("wheel", ev => {
+  if (modal.style.display !== "flex") return;
+  ev.preventDefault();
+  setZoom(zoom + (ev.deltaY < 0 ? 0.25 : -0.25));
+}, { passive: false });
+
+let dragging = false, dragX = 0, dragY = 0, scrollX0 = 0, scrollY0 = 0;
+modalStage.addEventListener("mousedown", ev => {
+  if (zoom === 1) return;
+  dragging = true; dragX = ev.clientX; dragY = ev.clientY;
+  scrollX0 = modalStage.scrollLeft; scrollY0 = modalStage.scrollTop;
+  modalImg.style.cursor = "grabbing"; ev.preventDefault();
+});
+window.addEventListener("mousemove", ev => {
+  if (!dragging) return;
+  modalStage.scrollLeft = scrollX0 - (ev.clientX - dragX);
+  modalStage.scrollTop  = scrollY0 - (ev.clientY - dragY);
+});
+window.addEventListener("mouseup", () => { if (dragging){ dragging = false; modalImg.style.cursor = "grab"; } });
+
+/* slideshow */
+function startSlideshow(){
+  if (shownEntries.length < 2) return;
+  slideTimer = setInterval(() => step(1), SLIDE_MS);
+  playBtn.innerHTML = "&#10074;&#10074; Pause";
+  playBtn.classList.add("playing");
+}
+function stopSlideshow(){
+  if (slideTimer){ clearInterval(slideTimer); slideTimer = null; }
+  playBtn.innerHTML = "&#9654; Slideshow";
+  playBtn.classList.remove("playing");
+}
+playBtn.onclick = ev => { ev.stopPropagation(); slideTimer ? stopSlideshow() : startSlideshow(); };
+
+/* navigation */
+document.getElementById("modalPrev").onclick = ev => { ev.stopPropagation(); stopSlideshow(); step(-1); };
+document.getElementById("modalNext").onclick = ev => { ev.stopPropagation(); stopSlideshow(); step(1); };
+document.getElementById("closeModal").onclick = ev => { ev.stopPropagation(); closeViewer(); };
+modal.addEventListener("click", ev => { if (ev.target === modal || ev.target === modalStage) closeViewer(); });
+
+document.addEventListener("keydown", ev => {
+  if (modal.style.display !== "flex") return;
+  switch (ev.key){
+    case "Escape": closeViewer(); break;
+    case "ArrowRight": stopSlideshow(); step(1); break;
+    case "ArrowLeft": stopSlideshow(); step(-1); break;
+    case " ": ev.preventDefault(); slideTimer ? stopSlideshow() : startSlideshow(); break;
+    case "+": case "=": setZoom(zoom + 0.5); break;
+    case "-": setZoom(zoom - 0.5); break;
+  }
 });
 
-
-closeModal.onclick = ()=> modal.style.display="none";
-modal.onclick = ()=> modal.style.display="none";
-
-
-
+/* open from a timeline photo */
+document.addEventListener("click", e => {
+  if (e.target.classList.contains("timeline-image") && e.target.dataset.index !== undefined){
+    openModal(Number(e.target.dataset.index));
+  }
+});

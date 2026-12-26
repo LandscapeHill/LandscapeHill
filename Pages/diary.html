@@ -7,7 +7,7 @@
         <link rel="icon" href="../images/favicon.png">
 
         <link rel="stylesheet" href="../Style/main.css?v=20261227">
-        <link rel="stylesheet" href="../Style/diary.css?v=20261227">
+        <link rel="stylesheet" href="../Style/diary.css?v=20261227h">
         <script data-goatcounter="https://landscapehill.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     </head>
 
@@ -58,12 +58,25 @@
 
 
         <!-- IMAGE MODAL -->
-        <div id="imageModal">
-            <span id="closeModal">&times;</span>
-            <img id="modalImage">
+        <div id="imageModal" role="dialog" aria-label="Photo viewer">
+            <div id="modalBar">
+                <span id="modalCounter"></span>
+                <span id="modalControls">
+                    <button id="modalZoomOut" title="Zoom out (-)">&minus;</button>
+                    <button id="modalZoomIn" title="Zoom in (+)">+</button>
+                    <button id="modalPlay" title="Play slideshow (space)">&#9654; Slideshow</button>
+                    <button id="closeModal" title="Close (Esc)">&times;</button>
+                </span>
+            </div>
+            <button id="modalPrev" class="modalNav" title="Previous (left arrow)">&#10094;</button>
+            <div id="modalStage">
+                <img id="modalImage" alt="">
+            </div>
+            <button id="modalNext" class="modalNav" title="Next (right arrow)">&#10095;</button>
+            <div id="modalCaption"></div>
         </div>
 
-        <script src="../scripts/diary.js?v=20261227g"></script>
+        <script src="../scripts/diary.js?v=20261227h"></script>
 
 
 
