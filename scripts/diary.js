@@ -71,7 +71,7 @@ image: "../images/diary/2025/December1.jpg",
 seq: 2,
 alt: "White crookneck plaits ready for December 2025 market",
 description: "White crookneck plaits ready for December 2025 market.",
-tags: ["garlic", "hill"]
+tags: ["garlic"]
 },
 
 {
@@ -127,7 +127,7 @@ image: "../images/diary/2024/February1.jpg",
 seq: 1,
 alt: "Tallarook Market February 2024",
 description: "Tallarook Market February 2024.",
-tags: ["garlic", "hill"]
+tags: ["garlic"]
 },
 
 {
@@ -138,7 +138,7 @@ image: "../images/diary/2024/February2.jpg",
 seq: 2,
 alt: "Seymour Market February 2024 (+ excess veggies from the garden)",
 description: "Seymour Market February 2024 (+ excess veggies from the garden).",
-tags: ["garlic", "hill"]
+tags: ["garlic"]
 },
 
 {
