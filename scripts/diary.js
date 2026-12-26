@@ -145,6 +145,28 @@ tags: ["garlic", "hill"]
 date: "January 2024",
 year: 2024,
 month: 1,
+seq: 4,
+image: "../images/diary/2024/January_road.jpg",
+alt: "Ennis Road under floodwater",
+description: "There goes Ennis Road for the next month!",
+tags: ["hill"]
+},
+
+{
+date: "January 2024",
+year: 2024,
+month: 1,
+seq: 3,
+image: "../images/diary/2024/January_dam.jpg",
+alt: "The dam overflowing",
+description: "Dam overflowing - not something we have ever seen before.",
+tags: ["hill"]
+},
+
+{
+date: "January 2024",
+year: 2024,
+month: 1,
 image: "../images/diary/2024/02.jpg",
 seq: 2,
 alt: "A river instead of the track! Lexie is loving it",
