@@ -33,6 +33,10 @@
     }
   });
 
+  // show the Once Off Appearances box only when it has dates
+  const oneOff = document.getElementById("OneOffMarket");
+  if(oneOff && oneOff.querySelector("li")) oneOff.classList.add("hasDates");
+
   const line = document.getElementById("nextMarket");
   if(!line || !upcoming.length) return;
   upcoming.sort((a,b) => a.date - b.date);
@@ -42,5 +46,5 @@
     return "<strong>" + u.market + "</strong> " + dayName + " " + dm;
   });
   line.innerHTML = "Next markets: " + soon.join(" &nbsp;&middot;&nbsp; ") +
-    ' &nbsp;&middot;&nbsp; <a href="#upcomingHeading">all dates</a>';
+    ' &nbsp;&middot;&nbsp; <a href="#findUs">all dates</a>';
 })();
