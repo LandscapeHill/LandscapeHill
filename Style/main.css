@@ -318,6 +318,9 @@ body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, 
 .photoPair figure { flex: 1 1 0; margin: 0; min-width: 0; }
 .photoPair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 8px; }
 .photoPair figcaption { font-size: 0.85em; color: #444; margin-top: 4px; }
+.photoPair .photoSoon { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3;
+  border: 2px dashed #9aa79e; border-radius: 8px; padding: 12px; box-sizing: border-box; text-align: center; }
+.photoPair .photoSoon figcaption { margin: 0; }
 
 /* Find us (markets + stockists), compact */
 #findUs { margin-top: 30px; }
