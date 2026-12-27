@@ -288,11 +288,12 @@ li a.active {
 }
 
 /* How we grow / Where to buy (home page) */
-#howWeGrow, #lemonOrchard, #whereToBuy { margin-top: 25px; }
+#howWeGrow, #lemonOrchard, #lifeOnHill, #whereToBuy { margin-top: 25px; }
+#lifeOnHill a { color: #3f4d44; font-weight: bold; }
 #lemonOrchard a { color: #3f4d44; font-weight: bold; }
 
 /* One reading width for all running text on the home page (ragged right, not justified) */
-body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, #findUs, #treesLine, #nextMarket,
+body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, #lifeOnHill, #findUs, #treesLine, #nextMarket,
 #questions, #questionsHeading {
   width: 100%; max-width: 820px; box-sizing: border-box; align-self: center; }
 /* Sub-pages: centre the same column under the full-width title */
@@ -313,10 +314,10 @@ body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, 
 .revegLink a { color: #3f4d44; font-weight: bold; }
 
 /* One photo per produce section, beside the text on desktop */
-.sectionPhoto { float: right; width: 34%; margin: 0 0 10px 20px; }
-.sectionPhoto img { width: 100%; height: auto; display: block; border-radius: 8px; }
-.sectionPhoto figcaption { font-size: 0.85em; color: #444; margin-top: 4px; }
-#howWeGrow::after, #lemonOrchard::after { content: ""; display: block; clear: both; }
+.photoPair { display: flex; gap: 16px; margin: 6px 0 14px; }
+.photoPair figure { flex: 1 1 0; margin: 0; min-width: 0; }
+.photoPair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 8px; }
+.photoPair figcaption { font-size: 0.85em; color: #444; margin-top: 4px; }
 
 /* Find us (markets + stockists), compact */
 #findUs { margin-top: 30px; }
@@ -336,5 +337,5 @@ body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, 
 #treesLine a { color: #3f4d44; font-weight: bold; }
 
 @media (max-width: 800px) {
-  .sectionPhoto { float: none; width: 100%; margin: 0 0 12px; }
+  .photoPair { flex-direction: column; }
 }
