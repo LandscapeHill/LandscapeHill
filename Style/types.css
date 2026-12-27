@@ -58,3 +58,9 @@
 .stockBadge.available { background:#dff3e0; color:#1f6b2a; }
 .stockBadge.low { background:#fff1cc; color:#8a5a00; }
 .stockBadge.sold-out { background:#f6d9d9; color:#8b1a1a; }
+
+/* Keeping and using tips box */
+#storageTips { max-width: 900px; margin: 0 0 25px; padding: 10px 20px; }
+#storageTips h3 { margin: 4px 0 6px; }
+#storageTips ul { padding-left: 22px; margin: 0 0 6px; }
+#storageTips li { margin: 0 0 6px; }

@@ -288,3 +288,10 @@ li a.active {
 
     #siteFooter { margin: 30px -12px 0; }
 }
+
+/* How we grow / Where to buy (home page) */
+#howWeGrow, #whereToBuy { max-width: 900px; margin-top: 25px; }
+#howWeGrow h2, #whereToBuy h2 { margin-bottom: 6px; }
+#whereToBuy ul { padding-left: 22px; margin: 0; }
+#whereToBuy li { margin: 0 0 8px; }
+#whereToBuy li a { display: inline; padding: 0; color: #3f4d44; font-weight: bold; }
