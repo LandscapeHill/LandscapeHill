@@ -127,7 +127,6 @@ li a.active {
 
 #questions {
     padding: 15px 20px;
-    max-width: 640px;
 }
 
 #questions .formRow {
@@ -177,7 +176,6 @@ li a.active {
 #treesTeaser {
     margin-top: 25px;
     padding: 10px 20px;
-    max-width: 900px;
 }
 #treesTeaser h3 { margin: 4px 0 6px; }
 #treesTeaser p { margin: 0 0 6px; }
@@ -226,7 +224,7 @@ li a.active {
 
 /* OUR STORY (home page) */
 
-#ourStory { margin-top: 30px; max-width: 900px; }
+#ourStory { margin-top: 30px; }
 #ourStory h2 { margin-bottom: 8px; }
 
 /* BACK TO TOP */
@@ -290,8 +288,22 @@ li a.active {
 }
 
 /* How we grow / Where to buy (home page) */
-#howWeGrow, #whereToBuy { max-width: 900px; margin-top: 25px; }
+#howWeGrow, #whereToBuy { margin-top: 25px; }
+
+/* One reading width for all running text on the home page (ragged right, not justified) */
+body.home #mainContent, #ourStory, #howWeGrow, #whereToBuy, #treesTeaser, #nextMarket,
+.datesUpcominmg, #questions, #upcomingHeading, #questionsHeading { max-width: 820px; box-sizing: border-box; }
 #howWeGrow h2, #whereToBuy h2 { margin-bottom: 6px; }
 #whereToBuy ul { padding-left: 22px; margin: 0; }
 #whereToBuy li { margin: 0 0 8px; }
 #whereToBuy li a { display: inline; padding: 0; color: #3f4d44; font-weight: bold; }
+
+/* Revegetation before/after pair (home page, Our story) */
+#revegPair { display: flex; gap: 16px; flex-wrap: wrap; margin: 14px 0 6px; }
+#revegPair figure { flex: 1 1 300px; margin: 0; }
+#revegPair img { width: 100%; height: auto; display: block; border-radius: 8px; }
+#revegPair figcaption { font-size: 0.9em; color: #444; margin-top: 6px; }
+#revegPair .revegAfterSoon { display: flex; align-items: center; justify-content: center; min-height: 160px;
+  border: 2px dashed #9aa79e; border-radius: 8px; padding: 12px; box-sizing: border-box; text-align: center; }
+.revegLink { margin-top: 4px; }
+.revegLink a { color: #3f4d44; font-weight: bold; }
