@@ -260,8 +260,8 @@ year: 2022,
 month: 9,
 image: "../images/diary/2022/September2.jpg",
 seq: 2,
-alt: "Rows of tree guards across the front paddock after the first revegetation working bee",
-description: "First revegetation working bee done - the front paddock planted with indigenous trees and shrubs, with a lot of help from friends and family.",
+alt: "Rows of tree guards across the front paddock after the second revegetation working bee",
+description: "Second revegetation working bee done - the front paddock planted with indigenous trees and shrubs, with a lot of help from friends and family.",
 tags: ["hill"]
 },
 
@@ -272,7 +272,7 @@ month: 9,
 image: "../images/diary/2022/September1.jpg",
 seq: 1,
 alt: "The bare front paddock before revegetation",
-description: "The front paddock on the morning of our first revegetation working bee - the 'before' photo.",
+description: "The front paddock on the morning of our second revegetation working bee - the 'before' photo.",
 tags: ["hill"]
 },
 
