@@ -312,6 +312,12 @@ body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, 
 .revegLink { margin-top: 4px; }
 .revegLink a { color: #3f4d44; font-weight: bold; }
 
+/* One photo per produce section, beside the text on desktop */
+.sectionPhoto { float: right; width: 34%; margin: 0 0 10px 20px; }
+.sectionPhoto img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.sectionPhoto figcaption { font-size: 0.85em; color: #444; margin-top: 4px; }
+#howWeGrow::after, #lemonOrchard::after { content: ""; display: block; clear: both; }
+
 /* Find us (markets + stockists), compact */
 #findUs { margin-top: 30px; }
 #findUs #upcomingHeading { display: block; width: auto; max-width: none; }
@@ -328,3 +334,7 @@ body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, 
 /* One-line lemon trees callout under the next-markets bar */
 #treesLine { margin: 8px 0 0; padding: 6px 12px; background: #e9eee9; border-left: 4px solid #5a7a63; }
 #treesLine a { color: #3f4d44; font-weight: bold; }
+
+@media (max-width: 800px) {
+  .sectionPhoto { float: none; width: 100%; margin: 0 0 12px; }
+}
