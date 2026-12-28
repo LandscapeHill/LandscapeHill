@@ -3,6 +3,12 @@ const recipes = [
   {
     title: "Chicken with 40 cloves of garlic ",
     image: "../images/Recipes/Chicken/Done.jpg",
+    steps: [
+      { image: "../images/Recipes/Chicken/Step1_ingredients.jpg", caption: "The ingredients - a chicken, three or four heads of garlic, spring onions, thyme and vermouth." },
+      { image: "../images/Recipes/Chicken/Step2_onions.jpg", caption: "Spring onions softening in the pan, with the unpeeled cloves standing by." },
+      { image: "../images/Recipes/Chicken/Step3_ready_for_oven.jpg", caption: "Chicken on the bed of onions and garlic, the rest of the cloves on top - ready for the oven." },
+      { image: "../images/Recipes/Chicken/Done.jpg", caption: "Out of the oven - the garlic soft and sweet, the juices begging for bread." }
+    ],
     description: "A version of the classic French dish where a whole chicken is slow - cooked in a covered casserole dish with unpeeled garlic cloves. The cooking process transforms the garlic, which becomes mellow and sweet, and pops out of its skin. The smell while cooking is divine, and the flavour is deeply aromatic with the juice just begging for some crusty bread. The prep is quick at around 20 minutes. We serve the chicken with scalloped potatoes and a simple green salad",
     ingredients: [
       "2 tablespoons olive oil",
@@ -37,6 +43,7 @@ const closeModalBtn = document.getElementById("closeModal");
 const modalTitle = document.getElementById("modalTitle");
 const modalImage = document.getElementById("modalImage");
 const modalDescription = document.getElementById("modalDescription");
+const modalSteps = document.getElementById("modalSteps");
 const modalIngredients = document.getElementById("modalIngredients");
 const modalMethod = document.getElementById("modalMethod");
 const modalNotes = document.getElementById("modalNotes");
@@ -68,6 +75,19 @@ function openModal(recipe) {
   modalImage.src = recipe.image;
   modalImage.alt = recipe.title;
   modalDescription.textContent = recipe.description;
+  modalSteps.innerHTML = "";
+  (recipe.steps || []).forEach(step => {
+    const fig = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = step.image;
+    img.alt = step.caption;
+    img.loading = "lazy";
+    const cap = document.createElement("figcaption");
+    cap.textContent = step.caption;
+    fig.appendChild(img);
+    fig.appendChild(cap);
+    modalSteps.appendChild(fig);
+  });
   modalNotes.innerHTML = "";
 
     recipe.notes.forEach(note => {
