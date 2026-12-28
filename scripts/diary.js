@@ -358,7 +358,7 @@ month: 1,
 seq: 6,
 image: "../images/diary/2024/January6.jpg",
 alt: "Young lemon trees in a row with a windbreak of young shrubs alongside",
-description: "The first 12 lemon trees with their windbreak: Moon Lagoon (Eucalyptus latens, to 1.5 m), Manuka (Leptospermum scoparium, to 3 m) and Argyle Apple (Eucalyptus cinerea, 10 m+). A layered belt that filters the wind rather than blocking it - a solid barrier just tumbles wind into the orchard, while foliage slows it and still lets light and frosty air through.",
+description: "The first 12 lemon trees with their windbreak: Moon Lagoon (Eucalyptus latens, to 1.5 m), Manuka (Leptospermum scoparium, to 3 m) and Argyle Apple (Eucalyptus cinerea, 10 m+). A layered belt that filters the wind rather than trying to block it completely.",
 tags: ["lemons"]
 },
 
