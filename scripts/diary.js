@@ -187,9 +187,197 @@ tags: ["lemons"]
 // ============================= 2024 ===============================
 
 {
+date: "December 2024",
+year: 2024,
+month: 12,
+seq: 1,
+image: "../images/diary/2024/December1.jpg",
+alt: "Cleaning early White Crookneck turban garlic on the verandah, looking out over the valley",
+description: "A room with a view - cleaning up the early White Crookneck turbans for curing in the shed.",
+tags: ["garlic"]
+},
+
+{
+date: "November 2024",
+year: 2024,
+month: 11,
+seq: 1,
+image: "../images/diary/2024/November1.jpg",
+alt: "Pulling early turban garlic by hand, with Lexie the border collie in the row",
+description: "First harvest of the early turbans - Lexie providing outstanding assistance, as always.",
+tags: ["garlic"]
+},
+
+{
+date: "October 2024",
+year: 2024,
+month: 10,
+seq: 2,
+image: "../images/diary/2024/October2.jpg",
+alt: "A climbing rose in full bloom over the old corrugated-iron outhouse",
+description: "A rose in full bloom over the old outhouse, adding some colour to the shed area.",
+tags: ["hill"]
+},
+
+{
+date: "October 2024",
+year: 2024,
+month: 10,
+seq: 1,
+image: "../images/diary/2024/October1.jpg",
+alt: "Lilac in full purple bloom",
+description: "The lilac in full bloom.",
+tags: ["hill"]
+},
+
+{
+date: "September 2024",
+year: 2024,
+month: 9,
+seq: 2,
+image: "../images/diary/2024/September2.jpg",
+alt: "A full dam reflecting a blue sky with clouds",
+description: "A full dam after good spring rains.",
+tags: ["hill"]
+},
+
+{
+date: "September 2024",
+year: 2024,
+month: 9,
+seq: 1,
+image: "../images/diary/2024/September1.jpg",
+alt: "Rows of garlic under netting, partly weeded",
+description: "Spring weeding of the garlic crop in progress.",
+tags: ["garlic"]
+},
+
+{
+date: "July 2024",
+year: 2024,
+month: 7,
+seq: 3,
+image: "../images/diary/2024/July3.jpg",
+alt: "Waterlogged ground and standing water among tree guards in the reveg area",
+description: "A very wet winter for the newest reveg area.",
+tags: ["hill"]
+},
+
+{
+date: "July 2024",
+year: 2024,
+month: 7,
+seq: 2,
+image: "../images/diary/2024/July2.jpg",
+alt: "A white groundwater monitoring well pipe among tree guards in wet grass",
+description: "The groundwater monitoring well - water sat at the surface here for about six months.",
+tags: ["hill"]
+},
+
+{
+date: "July 2024",
+year: 2024,
+month: 7,
+seq: 1,
+image: "../images/diary/2024/July1.jpg",
+alt: "Frost-covered grass and tree guards in the front reveg area",
+description: "A very frosty morning gives the newest reveg area at the front of the property a brisk start to winter.",
+tags: ["hill"]
+},
+
+{
 date: "June 2024",
 year: 2024,
 month: 6,
+seq: 2,
+image: "../images/diary/2024/June2.jpg",
+alt: "Four people and Lexie the border collie standing on the track after planting",
+description: "The 2024 garlic planting done - with a little help from family and, of course, Lexie.",
+tags: ["garlic"]
+},
+
+{
+date: "May 2024",
+year: 2024,
+month: 5,
+seq: 2,
+image: "../images/diary/2024/May2.jpg",
+alt: "Newly planted tube stock in green guards across a paddock, hills behind",
+description: "Reveg working bee number four - the outcome.",
+tags: ["hill"]
+},
+
+{
+date: "May 2024",
+year: 2024,
+month: 5,
+seq: 1,
+image: "../images/diary/2024/May1.jpg",
+alt: "Steel frame of a shadehouse going up beside the dam and water tank",
+description: "Building the shadehouse - final hardening-off for the lemon trees before they go out into the orchard.",
+tags: ["lemons"]
+},
+
+{
+date: "April 2024",
+year: 2024,
+month: 4,
+seq: 2,
+image: "../images/diary/2024/April2.jpg",
+alt: "Rows of green tree guards in long grass with the forest behind",
+description: "Reveg working bee number three - the outcome.",
+tags: ["hill"]
+},
+
+{
+date: "April 2024",
+year: 2024,
+month: 4,
+seq: 1,
+image: "../images/diary/2024/April1.jpg",
+alt: "A Spotted Jezebel butterfly, black with white, yellow and red markings, resting on a grass stem",
+description: "An awesome visitor - a Spotted Jezebel (Delias aganippe) resting in the grass.",
+tags: ["hill"]
+},
+
+{
+date: "March 2024",
+year: 2024,
+month: 3,
+seq: 1,
+image: "../images/diary/2024/March1.jpg",
+alt: "Two quad bikes on the gravel by the shed",
+description: "Inappropriate but fun transport options on the hill.",
+tags: ["hill"]
+},
+
+{
+date: "January 2024",
+year: 2024,
+month: 1,
+seq: 6,
+image: "../images/diary/2024/January6.jpg",
+alt: "Young lemon trees in a row with a windbreak of young shrubs alongside",
+description: "The first planting of 12 lemon trees, with its windbreak of cineraria, manuka and Moon Lagoon.",
+tags: ["lemons"]
+},
+
+{
+date: "January 2024",
+year: 2024,
+month: 1,
+seq: 5,
+image: "../images/diary/2024/January5.jpg",
+alt: "Planting a row of windbreak shrubs beside the young lemon trees",
+description: "Planting the windbreak to shelter the next lemon planting from the chilly east and south winds off the ranges and up the valley.",
+tags: ["lemons", "hill"]
+},
+
+{
+date: "June 2024",
+year: 2024,
+month: 6,
+seq: 1,
 image: "../images/diary/2024/June.jpg",
 alt: "Finished planting and mulching the 2024 crop",
 description: "Finished planting and mulching the 2024 crop with help from the family (minimal assistance from our 4-legged partner Lexie).",
