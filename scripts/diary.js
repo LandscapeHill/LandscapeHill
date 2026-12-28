@@ -358,7 +358,7 @@ month: 1,
 seq: 6,
 image: "../images/diary/2024/January6.jpg",
 alt: "Young lemon trees in a row with a windbreak of young shrubs alongside",
-description: "The first planting of 12 lemon trees, with its windbreak of Cineraria, Manuka and Moon Lagoon.",
+description: "The first planting of 12 lemon trees, with its windbreak of Cineraria (silver ragwort, Jacobaea maritima), Manuka (New Zealand tea tree, Leptospermum scoparium) and Moon Lagoon (fine-leaved mallee, Eucalyptus latens 'Moon Lagoon').",
 tags: ["lemons"]
 },
 
