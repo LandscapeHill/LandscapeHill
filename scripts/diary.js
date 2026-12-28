@@ -84,17 +84,6 @@ tags: ["garlic"]
 },
 
 {
-date: "March 2026",
-year: 2026,
-month: 3,
-seq: 1,
-image: "../images/diary/2026/March1.jpg",
-alt: "Newly planted native tube stock in guards in the front paddock",
-description: "Autumn revegetation - new tube stock planted and guarded in the front paddock.",
-tags: ["hill"]
-},
-
-{
 date: "January 2026",
 year: 2026,
 month: 1,
