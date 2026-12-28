@@ -40,6 +40,28 @@ tags: ["lemons", "hill"]
 },
 
 {
+date: "December 2026",
+year: 2026,
+month: 12,
+seq: 3,
+image: "../images/diary/2026/December3.jpg",
+alt: "Cleared ground where the old pine plantation stood, with the remaining pines and the ranges behind",
+description: "Cleared ground where the pines stood - the view opens up towards the ranges.",
+tags: ["hill"]
+},
+
+{
+date: "December 2026",
+year: 2026,
+month: 12,
+seq: 2,
+image: "../images/diary/2026/December2.jpg",
+alt: "Stacks of pine logs along the farm track after clearing the old plantation",
+description: "The old pine plantation comes down - log stacks along the track.",
+tags: ["hill"]
+},
+
+{
 date: "November 2026",
 year: 2026,
 month: 11,
@@ -58,6 +80,72 @@ seq: 1,
 image: "../images/diary/2026/November1.jpg",
 alt: "Start of the 2026 harvest - early turban varieties pulled and ready for drying",
 description: "Start of the 2026 harvest - early turban varieties (White Crookneck and Early Purple) pulled and ready for drying.",
+tags: ["garlic"]
+},
+
+{
+date: "March 2026",
+year: 2026,
+month: 3,
+seq: 1,
+image: "../images/diary/2026/March1.jpg",
+alt: "Newly planted native tube stock in guards in the front paddock",
+description: "Autumn revegetation - new tube stock planted and guarded in the front paddock.",
+tags: ["hill"]
+},
+
+{
+date: "January 2026",
+year: 2026,
+month: 1,
+seq: 5,
+image: "../images/diary/2026/January5.jpg",
+alt: "The Landscape Hill stall under its blue marquee at a summer farmers market, plaits hanging at the side",
+description: "The stall set up at a summer market - plaits hanging, bulbs on the table.",
+tags: ["garlic", "hill"]
+},
+
+{
+date: "January 2026",
+year: 2026,
+month: 1,
+seq: 4,
+image: "../images/diary/2026/January4.jpg",
+alt: "Purple and pink aurora australis above the treeline at night",
+description: "Aurora australis over the hill - a rare show in the southern sky.",
+tags: ["hill"]
+},
+
+{
+date: "January 2026",
+year: 2026,
+month: 1,
+seq: 3,
+image: "../images/diary/2026/January3.jpg",
+alt: "A purple-striped hardneck garlic bulb on the lawn",
+description: "Fresh from the harvest - a purple-striped hardneck bulb.",
+tags: ["garlic"]
+},
+
+{
+date: "January 2026",
+year: 2026,
+month: 1,
+seq: 2,
+image: "../images/diary/2026/January2.jpg",
+alt: "A white garlic bulb on the lawn",
+description: "Fresh from the harvest - a clean white bulb.",
+tags: ["garlic"]
+},
+
+{
+date: "January 2026",
+year: 2026,
+month: 1,
+seq: 1,
+image: "../images/diary/2026/January1.jpg",
+alt: "Chicken roasted with whole garlic cloves, leek and rosemary in a blue cast-iron dish",
+description: "Garlic in the kitchen - chicken roasted with whole cloves, leek and rosemary.",
 tags: ["garlic"]
 },
 
