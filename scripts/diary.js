@@ -29,6 +29,17 @@ const diaryEntries = [
 
 
 {
+date: "December 2026",
+year: 2026,
+month: 12,
+seq: 1,
+image: "../images/diary/2026/December1.jpg",
+alt: "The first lemons and grafted lemon trees for sale on the stall at Flemington farmers market",
+description: "The first lemons from the orchard on the stall at Flemington market, alongside grafted trees for sale.",
+tags: ["lemons", "hill"]
+},
+
+{
 date: "November 2026",
 year: 2026,
 month: 11,
@@ -48,17 +59,6 @@ image: "../images/diary/2026/November1.jpg",
 alt: "Start of the 2026 harvest - early turban varieties pulled and ready for drying",
 description: "Start of the 2026 harvest - early turban varieties (White Crookneck and Early Purple) pulled and ready for drying.",
 tags: ["garlic"]
-},
-
-{
-date: "February 2026",
-year: 2026,
-month: 2,
-seq: 1,
-image: "../images/diary/2026/February1.jpg",
-alt: "The first lemons and grafted lemon trees for sale on the market stall",
-description: "The first lemons from the orchard on the stall, alongside grafted trees for sale.",
-tags: ["lemons", "hill"]
 },
 
 // ============================= 2025 ===============================
