@@ -50,6 +50,17 @@ description: "Start of the 2026 harvest - early turban varieties (White Crooknec
 tags: ["garlic"]
 },
 
+{
+date: "February 2026",
+year: 2026,
+month: 2,
+seq: 1,
+image: "../images/diary/2026/February1.jpg",
+alt: "The first lemons and grafted lemon trees for sale on the market stall",
+description: "The first lemons from the orchard on the stall, alongside grafted trees for sale.",
+tags: ["lemons", "hill"]
+},
+
 // ============================= 2025 ===============================
 
 {
@@ -105,6 +116,17 @@ seq: 1,
 alt: "Everything looking good just before harvest",
 description: "Everything looking good just before harvest.",
 tags: ["garlic"]
+},
+
+{
+date: "March 2025",
+year: 2025,
+month: 3,
+seq: 1,
+image: "../images/diary/2025/March1.jpg",
+alt: "Rows of newly planted lemon trees, staked and mulched with straw",
+description: "The lemon orchard grows - 50 more trees planted, staked and mulched.",
+tags: ["lemons"]
 },
 
 // ============================= 2024 ===============================
