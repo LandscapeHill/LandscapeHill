@@ -358,7 +358,7 @@ month: 1,
 seq: 6,
 image: "../images/diary/2024/January6.jpg",
 alt: "Young lemon trees in a row with a windbreak of young shrubs alongside",
-description: "The first planting of 12 lemon trees, with its windbreak of Argyle Apple (silver dollar gum, Eucalyptus cinerea), Manuka (New Zealand tea tree, Leptospermum scoparium) and Moon Lagoon (fine-leaved mallee, Eucalyptus latens 'Moon Lagoon').",
+description: "The first planting of 12 lemon trees, with its windbreak of Argyle Apple (silver dollar gum, Eucalyptus cinerea), Manuka (New Zealand tea tree, Leptospermum scoparium) and Moon Lagoon (fine-leaved mallee, Eucalyptus latens 'Moon Lagoon'). The three grow to different heights - Manuka to around 3 m, Moon Lagoon to 4-5 m and the Argyle Apple to 10 m or more - so together they make a layered screen from ground level up. A windbreak like this is meant to filter the wind, not stop it: a solid wall just tumbles the wind over the top into the orchard, whereas a permeable belt of foliage slows it for many times its own height downwind, and still lets light, air and cold frosty air drain through.",
 tags: ["lemons"]
 },
 
