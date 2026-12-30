@@ -32,6 +32,17 @@ const diaryEntries = [
 date: "December 2026",
 year: 2026,
 month: 12,
+seq: 4,
+image: "../images/diary/2026/December4.jpg",
+alt: "The front paddock from the road four years after planting: young eucalypts and wattles above long grass",
+description: "The front paddock from the road, four years after the working bees - compare the September 2022 photo.",
+tags: ["hill"]
+},
+
+{
+date: "December 2026",
+year: 2026,
+month: 12,
 seq: 1,
 image: "../images/diary/2026/December1.jpg",
 alt: "The first lemons and grafted lemon trees for sale on the stall at Flemington farmers market",
