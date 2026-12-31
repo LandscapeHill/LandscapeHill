@@ -32,6 +32,17 @@ const diaryEntries = [
 date: "December 2026",
 year: 2026,
 month: 12,
+seq: 5,
+image: "../images/diary/2026/December5.jpg",
+alt: "Two garlic plaits on the grass: a purple-cloved Early Purple Turban and a white White Crookneck",
+description: "The first plaits of the 2026 season - an Early Purple Turban and a White Crookneck.",
+tags: ["garlic"]
+},
+
+{
+date: "December 2026",
+year: 2026,
+month: 12,
 seq: 4,
 image: "../images/diary/2026/December4.jpg",
 alt: "The front paddock from the road four years after planting: young eucalypts and wattles above long grass",
