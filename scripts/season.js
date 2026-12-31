@@ -9,6 +9,7 @@
 
 const garlicSeason = [
   { name: "White Crookneck",  type: "Turban",                 months: [[11, 1]] },
+  { name: "Early Purple Turban", type: "Turban",              months: [[11, 1]] },
   { name: "Red Toch",         type: "Artichoke",              months: [[2, 4]] },
   { name: "Spanish Roja",     type: "Artichoke",              months: [[2, 4]] },
   { name: "Perhonnen",        type: "Marbled x Purple Stripe", months: [[2, 4]] },
