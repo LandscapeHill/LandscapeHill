@@ -14,10 +14,10 @@ const qSubject = document.getElementById("qSubject");
 function updateTopic(){
   const trees = qTopic.value === "Lemon trees";
   qMarketRow.style.display = trees ? "" : "none";
-  const wholesale = qTopic.value === "Wholesale / bulk order";
+  const wholesale = qTopic.value === "Wholesale / bulk enquiry";
   qSubject.value = trees
     ? "Lemon tree enquiry" + (qMarket.value ? " - " + qMarket.value : "") + " (landscapehill.com)"
-    : wholesale ? "Wholesale / bulk order enquiry (landscapehill.com)"
+    : wholesale ? "Wholesale / bulk enquiry (landscapehill.com)"
     : "Question from landscapehill.com";
 }
 qTopic.addEventListener("change", updateTopic);
