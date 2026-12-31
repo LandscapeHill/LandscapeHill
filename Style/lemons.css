@@ -26,7 +26,8 @@
 .stock-yes { background: #e1ead8; }
 .stock-few { background: #f3eccb; }
 .stock-no  { background: #e8d9d9; color: #777; }
-.stock-na  { color: #999; }
+.stock-na  { color: #999; font-size: 0.85em; }
+.tableNote { font-size: 0.9em; color: #555; margin: 4px 0 0; }
 
 .treeNotes {
     display: flex;

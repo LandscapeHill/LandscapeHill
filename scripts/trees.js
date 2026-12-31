@@ -8,7 +8,7 @@
 
 const treesOnSale = true;
 
-const treePrice = "Ask us";          // e.g. "$35 each, $30 each for three or more"
+const treePrice = "$50 each";          // e.g. "$35 each, $30 each for three or more"
 const treeSize  = "5–10 litre pots, 2–3 years old";
 
 const rootstocks = [
@@ -46,12 +46,12 @@ const scions = [
     html += `<tr><th>${s.name}</th>`;
     rootstocks.forEach(r => {
       const v = s.stock[r.id];
-      html += v ? `<td class="stock-${v}">${label[v]}</td>` : '<td class="stock-na">–</td>';
+      html += v ? `<td class="stock-${v}">${label[v]}</td>` : '<td class="stock-na">not grafted</td>';
     });
     html += '</tr>';
   });
   html += '</tbody></table>';
-  document.getElementById("treeMatrix").innerHTML = '<div id="treeMatrixWrap">' + html + "</div><p class=\"swipeHint\">Swipe the table sideways to see all rootstocks.</p>";
+  document.getElementById("treeMatrix").innerHTML = '<div id="treeMatrixWrap">' + html + "</div><p class=\"swipeHint\">Swipe the table sideways to see all rootstocks.</p><p class=\"tableNote\">\"Not grafted\" means we have not made that combination, usually because the scion and rootstock are incompatible.</p>";
 
   document.getElementById("treeScionNotes").innerHTML =
     scions.map(s => `<li><strong>${s.name}</strong> - ${s.note}</li>`).join("");

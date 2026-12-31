@@ -288,20 +288,22 @@ li a.active {
 }
 
 /* How we grow / Where to buy (home page) */
-#howWeGrow, #lemonOrchard, #lifeOnHill, #whereToBuy { margin-top: 25px; }
+#howWeGrow, #lemonOrchard, #lifeOnHill { margin-top: 25px; }
 #lifeOnHill a { color: #3f4d44; font-weight: bold; }
 #lemonOrchard a { color: #3f4d44; font-weight: bold; }
 
 /* One reading width for all running text on the home page (ragged right, not justified) */
-body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, #lifeOnHill, #findUs, #treesLine, #nextMarket,
+body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, #lifeOnHill, #findUs, #nextMarket,
 #questions, #questionsHeading {
   width: 100%; max-width: 820px; box-sizing: border-box; align-self: center; }
 /* Sub-pages: centre the same column under the full-width title */
 #trees, #storageTips { align-self: center; width: 100%; }
 #howWeGrow h2, #whereToBuy h2 { margin-bottom: 6px; }
-#whereToBuy ul { padding-left: 22px; margin: 0; }
-#whereToBuy li { margin: 0 0 8px; }
-#whereToBuy li a { display: inline; padding: 0; color: #3f4d44; font-weight: bold; }
+#howToBuy { margin: 6px 0 12px; padding: 10px 18px; }
+#howToBuy h3 { margin: 2px 0 6px; }
+#howToBuy ul { padding-left: 22px; margin: 0; }
+#howToBuy li { margin: 0 0 7px; }
+#howToBuy li a { display: inline; padding: 0; color: #3f4d44; font-weight: bold; }
 
 /* Revegetation before/after pair (home page, Our story) */
 #revegPair { display: flex; gap: 16px; flex-wrap: wrap; margin: 14px 0 6px; }
@@ -337,8 +339,6 @@ body.home #title, body.home #mainContent, #ourStory, #howWeGrow, #lemonOrchard, 
 #findUs .findAlso { margin-top: 14px; }
 #findUs .findAlso h3 { margin: 0 0 4px; }
 /* One-line lemon trees callout under the next-markets bar */
-#treesLine { margin: 8px 0 0; padding: 6px 12px; background: #e9eee9; border-left: 4px solid #5a7a63; }
-#treesLine a { color: #3f4d44; font-weight: bold; }
 
 @media (max-width: 800px) {
   .photoPair { flex-direction: column; }
