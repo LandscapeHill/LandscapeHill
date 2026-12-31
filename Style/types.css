@@ -22,6 +22,8 @@
     width: 40%;
 }
 
+.garlicPhoto.photoPending { aspect-ratio: 1 / 1; border: 2px dashed #b5c2b7; border-radius: 10px; background: #f3f6f3; display: flex; align-items: center; justify-content: center; color: #6b7a6e; font-style: italic; }
+
 .garlicPhoto img {
     width: 100%;
     height: auto;
@@ -49,7 +51,9 @@
     .garlicBlock { flex-direction: column; width: 100%; }
     .garlicPhoto, .garlicContent { width: 100%; padding-left: 0; }
     .garlicContent { padding: 12px; box-sizing: border-box; }
-    .garlicPhoto img { border-radius: 10px 10px 0 0; }
+    .garlicPhoto.photoPending { aspect-ratio: 1 / 1; border: 2px dashed #b5c2b7; border-radius: 10px; background: #f3f6f3; display: flex; align-items: center; justify-content: center; color: #6b7a6e; font-style: italic; }
+
+.garlicPhoto img { border-radius: 10px 10px 0 0; }
 }
 
 /* Optional stock badges (scripts/stock.js) */
