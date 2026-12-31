@@ -11,7 +11,8 @@ const garlicSeason = [
   { name: "White Crookneck",  type: "Turban",                 months: [[11, 1]] },
   { name: "Red Toch",         type: "Artichoke",              months: [[2, 4]] },
   { name: "Spanish Roja",     type: "Artichoke",              months: [[2, 4]] },
-  { name: "Perhonnen",        type: "Marbled Purple Stripe",  months: [[2, 4]] },
+  { name: "Perhonnen",        type: "Marbled x Purple Stripe", months: [[2, 4]] },
+  { name: "Landscape Purple", type: "Purple Stripe",          months: [[2, 4]] },
   { name: "Silver Lady",      type: "Silverskin",             months: [[5, 10]] }
   // Varieties not listed here get no badge.
 ];
